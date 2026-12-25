@@ -1,0 +1,89 @@
+.agac {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Şahit bekleyen süsün yeri yanıp söner */
+.agac-bekliyor {
+  animation: yanip-son 1.4s ease-in-out infinite;
+}
+
+@keyframes yanip-son {
+  50% { opacity: 0.25; }
+}
+
+/* Yeni süs, Noel Baba yanına varınca belirir */
+.agac-yeni-sus {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sus-belir 0.5s 0.7s ease-out backwards;
+}
+
+@keyframes sus-belir {
+  from { transform: scale(0); }
+  70% { transform: scale(1.25); }
+  to { transform: scale(1); }
+}
+
+/* Noel Baba yer değiştirirken kayarak gider */
+.noel-baba {
+  transition: transform 0.7s ease-in-out, opacity 0.4s;
+}
+
+/* Kol omuzdan döner */
+.noel-baba-kol {
+  transform-origin: 18px -62px;
+  transition: transform 0.4s ease-in-out;
+}
+
+/* Kar yağışı */
+.kar {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kar-uzak,
+.kar-yakin {
+  position: absolute;
+  inset: -240px 0 0;
+  animation: kar-yagisi 14s linear infinite;
+}
+
+.kar-uzak {
+  opacity: 0.6;
+  background-size: 240px 240px;
+  background-image:
+    radial-gradient(circle at 30px 40px, #fff 1.5px, transparent 2.2px),
+    radial-gradient(circle at 150px 90px, #fff 2px, transparent 2.8px),
+    radial-gradient(circle at 90px 190px, #fff 1.5px, transparent 2.2px),
+    radial-gradient(circle at 210px 170px, #fff 1.5px, transparent 2.2px);
+}
+
+.kar-yakin {
+  opacity: 0.75;
+  animation-duration: 8s;
+  background-size: 310px 240px;
+  background-image:
+    radial-gradient(circle at 70px 120px, #fff 3px, transparent 3.8px),
+    radial-gradient(circle at 250px 30px, #fff 2.5px, transparent 3.3px),
+    radial-gradient(circle at 180px 215px, #fff 3px, transparent 3.8px);
+}
+
+@keyframes kar-yagisi {
+  to { transform: translateY(240px); }
+}
+
+/* Telefonunda "hareketi azalt" açık olanlar için */
+@media (prefers-reduced-motion: reduce) {
+  .agac-bekliyor,
+  .agac-yeni-sus,
+  .kar-uzak,
+  .kar-yakin { animation: none; }
+  .noel-baba,
+  .noel-baba-kol { transition: none; }
+}
