@@ -1,5 +1,17 @@
 // Görev 3: ağaç, süsler, Noel Baba, kar, yıldız
+// Çizimler ve animasyonlar src/agac klasöründe.
+import AgacCizimi from '../agac/Agac'
+import Kar from '../agac/Kar'
+import Kutlama from '../agac/Kutlama'
+
 export default function Agac({ tahminler }) {
-  const tutan = tahminler.filter((t) => t.durum === 'tuttu').length
-  return <div className="rounded-xl border border-amber-50/30 p-6">Ağaç ({tutan}/9)</div>
+  return (
+    <div className="relative overflow-hidden rounded-xl bg-linear-to-b from-[#14324c] to-[#3f7596] p-4">
+      <Kar />
+      <div className="relative">
+        <AgacCizimi tahminler={tahminler} />
+      </div>
+      <Kutlama tahminler={tahminler} />
+    </div>
+  )
 }
