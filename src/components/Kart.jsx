@@ -56,7 +56,7 @@ export default function Kart({ tahminler, uyeler, kullaniciId, kilitZamani, yeni
   }
 
   return (
-    <section className="space-y-3 self-start rounded-xl bg-red-800 p-3">
+    <section className="space-y-3 rounded-3xl bg-[#b3202c] p-4 shadow-[0_8px_0_#7d1220]">
       {uyeler.length > 1 && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Kimin kartı">
           {[...uyeler]

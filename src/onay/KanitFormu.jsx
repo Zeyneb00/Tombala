@@ -53,7 +53,7 @@ export default function KanitFormu({ tahmin, onGonder, onVazgec }) {
   return (
     <form
       onSubmit={gonder}
-      className="space-y-4 rounded-xl border border-amber-50/30 bg-emerald-900/60 p-4"
+      className="space-y-4 rounded-xl border border-amber-50/30 bg-[#24506f] p-4"
     >
       {tahmin?.metin && (
         <p className="text-sm text-amber-100/90">
