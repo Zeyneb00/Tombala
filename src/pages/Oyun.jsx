@@ -53,7 +53,9 @@ function Katil({ kod, grupAdi, bitti }) {
     const { error } = await supabase.rpc('gruba_katil', { p_kod: kod, p_ad: ad })
     if (error) {
       console.error(error)
-      setHata('Katılamadın, tekrar dene.')
+      setHata(error.message.startsWith('Bu adla')
+        ? error.message
+        : 'Katılamadın, tekrar dene.')
       setBekliyor(false)
       return
     }
@@ -66,6 +68,9 @@ function Katil({ kod, grupAdi, bitti }) {
       <Alan etiket="Adın" value={ad} maxLength={30} onChange={(e) => setAd(e.target.value)} />
       {hata && <p role="alert">{hata}</p>}
       <AnaDugme disabled={bekliyor}>Gruba katıl</AnaDugme>
+      <p className="text-sm">
+        Kartını kaybetmemek için bu linki hep aynı tarayıcıda aç (iPhone’da Safari).
+      </p>
     </form>
   )
 }
