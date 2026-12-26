@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import Agac from '../components/Agac'
-import { Alan, AnaDugme } from '../components/Form'
+import Durum from '../components/Durum'
+import { Alan, AnaDugme, KirmiziForm } from '../components/Form'
 import Kart from '../components/Kart'
 import OnayAlani from '../onay/OnayAlani'
 import { supabase } from '../lib/supabase'
@@ -17,12 +18,12 @@ function Grup({ kod, kullaniciId }) {
   const { durum, grup, grupAdi, uyeler, tahminler, yenile } = useGrup(kod)
   const [seciliTahminId, setSeciliTahminId] = useState(null)
 
-  if (durum === 'yukleniyor') return <p>Yükleniyor…</p>
-  if (durum === 'yok') return <p>Bu grubu bulamadık</p>
+  if (durum === 'yukleniyor') return <Durum>Yükleniyor…</Durum>
+  if (durum === 'yok') return <Durum>Bu grubu bulamadık</Durum>
   if (durum === 'hata')
     return (
-      <div className="space-y-4">
-        <p>Bağlanamadık.</p>
+      <div className="mx-auto w-full max-w-md space-y-4">
+        <Durum>Bağlanamadık.</Durum>
         <AnaDugme onClick={yenile}>Tekrar dene</AnaDugme>
       </div>
     )
@@ -30,13 +31,14 @@ function Grup({ kod, kullaniciId }) {
 
   const benim = tahminler.filter((t) => t.sahibi === kullaniciId)
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{grupAdi}</h1>
-      <p>{uyeler.map((u) => u.ad).join(', ')}</p>
-      {uyeler.length === 1 && <p>Henüz kimse yok, linki gruba at.</p>}
-      <LinkKopyala />
-      <div className="grid gap-4 md:grid-cols-2">
-        <Agac tahminler={benim} />
+    <div className="grid items-start gap-6 md:grid-cols-2">
+      <Agac tahminler={benim} />
+      <div className="min-w-0 space-y-5">
+        <div className="space-y-2">
+          <h1 className="font-baslik text-4xl font-extrabold wrap-anywhere">{grupAdi}</h1>
+          <p>{uyeler.map((u) => u.ad).join(', ')}</p>
+          {uyeler.length === 1 && <p>Henüz kimse yok, linki gruba at.</p>}
+        </div>
         <Kart
           tahminler={tahminler}
           uyeler={uyeler}
@@ -45,15 +47,18 @@ function Grup({ kod, kullaniciId }) {
           yenile={yenile}
           onSec={(t) => setSeciliTahminId(t.id)}
         />
+        <div className="rounded-3xl bg-[#14324c] p-4 empty:hidden">
+          <OnayAlani
+            tahminler={tahminler}
+            uyeler={uyeler}
+            kullaniciId={kullaniciId}
+            seciliId={seciliTahminId}
+            onSec={setSeciliTahminId}
+            yenile={yenile}
+          />
+        </div>
+        <LinkKopyala />
       </div>
-      <OnayAlani
-        tahminler={tahminler}
-        uyeler={uyeler}
-        kullaniciId={kullaniciId}
-        seciliId={seciliTahminId}
-        onSec={setSeciliTahminId}
-        yenile={yenile}
-      />
     </div>
   )
 }
@@ -80,15 +85,17 @@ function Katil({ kod, grupAdi, bitti }) {
   }
 
   return (
-    <form onSubmit={gonder} className="space-y-4">
-      <h1 className="text-2xl font-bold">{grupAdi}</h1>
-      <Alan etiket="Adın" value={ad} maxLength={30} onChange={(e) => setAd(e.target.value)} />
-      {hata && <p role="alert">{hata}</p>}
-      <AnaDugme disabled={bekliyor}>Gruba katıl</AnaDugme>
-      <p className="text-sm">
-        Kartını kaybetmemek için bu linki hep aynı tarayıcıda aç (iPhone’da Safari).
-      </p>
-    </form>
+    <div className="mx-auto w-full max-w-md">
+      <KirmiziForm onSubmit={gonder}>
+        <h1 className="font-baslik text-3xl font-extrabold wrap-anywhere">{grupAdi}</h1>
+        <Alan etiket="Adın" value={ad} maxLength={30} onChange={(e) => setAd(e.target.value)} />
+        {hata && <p role="alert">{hata}</p>}
+        <AnaDugme disabled={bekliyor}>Gruba katıl</AnaDugme>
+        <p className="text-sm">
+          Kartını kaybetmemek için bu linki hep aynı tarayıcıda aç (iPhone’da Safari).
+        </p>
+      </KirmiziForm>
+    </div>
   )
 }
 
@@ -107,7 +114,7 @@ function LinkKopyala() {
   return (
     <div className="space-y-1">
       <AnaDugme onClick={kopyala}>Linki kopyala</AnaDugme>
-      {mesaj && <p className="break-all text-sm">{mesaj}</p>}
+      {mesaj && <p className="rounded-xl bg-[#14324c] px-4 py-2 text-sm break-all">{mesaj}</p>}
     </div>
   )
 }

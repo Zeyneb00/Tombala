@@ -107,8 +107,8 @@ export default function OnayAlani({
                     onClick={() => onSec(t.id)}
                     className={`w-full rounded-lg border px-3 py-2 text-left text-sm ${
                       aktif
-                        ? 'border-amber-300 bg-emerald-900'
-                        : 'border-amber-50/30 bg-emerald-900/50 hover:border-amber-200'
+                        ? 'border-amber-300 bg-[#24506f]'
+                        : 'border-amber-50/30 bg-[#24506f] hover:border-amber-200'
                     }`}
                   >
                     <span className="font-semibold text-amber-50">

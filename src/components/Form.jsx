@@ -15,9 +15,18 @@ export function AnaDugme({ children, ...props }) {
   return (
     <button
       {...props}
-      className="min-h-11 w-full rounded-lg bg-red-600 px-4 font-semibold text-white disabled:opacity-50"
+      className="min-h-12 w-full cursor-pointer rounded-full bg-[#ffd45e] px-6 text-lg font-bold text-[#4a1018] hover:bg-[#ffdf85] disabled:cursor-default disabled:opacity-50"
     >
       {children}
     </button>
+  )
+}
+
+// Kırmızı tombala kartı görünümündeki form
+export function KirmiziForm({ children, ...props }) {
+  return (
+    <form {...props} className="space-y-4 rounded-3xl bg-[#b3202c] p-6 shadow-[0_8px_0_#7d1220]">
+      {children}
+    </form>
   )
 }

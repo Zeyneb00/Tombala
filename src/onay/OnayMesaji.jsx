@@ -83,7 +83,7 @@ export default function OnayMesaji({
   }
 
   return (
-    <article className="space-y-3 rounded-xl border border-amber-50/30 bg-emerald-900/60 p-4">
+    <article className="space-y-3 rounded-xl border border-amber-50/30 bg-[#24506f] p-4">
       <div className="space-y-1">
         <p className="text-sm text-amber-100/90">
           <strong className="font-semibold text-amber-50">{kisiAdi}</strong>{' '}
@@ -94,7 +94,7 @@ export default function OnayMesaji({
         </p>
       </div>
 
-      <div className="space-y-1 rounded-lg bg-emerald-950/60 p-3 text-sm">
+      <div className="space-y-1 rounded-lg bg-[#14324c] p-3 text-sm">
         {tahmin.kanit_tarihi && (
           <p className="text-amber-100/80">
             Tarih: <span className="text-amber-50">{tarihiGoster(tahmin.kanit_tarihi)}</span>

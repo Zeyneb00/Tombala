@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --font-baslik: "Grandstander", system-ui, sans-serif;
+}
+
 body {
-  @apply bg-emerald-950 text-amber-50;
+  @apply bg-[#14324c] text-amber-50;
 }
