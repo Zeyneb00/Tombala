@@ -38,7 +38,7 @@ function Grup({ kod, kullaniciId }) {
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-3">
             <h1 className="min-w-0 font-baslik text-4xl font-extrabold wrap-anywhere">{grupAdi}</h1>
-            <Sesler tahminler={benim} />
+            <Sesler tahminler={tahminler} kullaniciId={kullaniciId} />
           </div>
           <p>{uyeler.map((u) => u.ad).join(', ')}</p>
           {uyeler.length === 1 && <p>Henüz kimse yok, linki gruba at.</p>}

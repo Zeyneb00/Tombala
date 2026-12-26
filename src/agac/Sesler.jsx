@@ -2,11 +2,38 @@ import { useEffect, useRef, useState } from 'react'
 import { hesapla } from './hesapla'
 import { cal, sesiAyarla, sesiHazirla, sesKapaliMi } from './ses'
 
-// Yeni süs, çinko ve tombalada ses çalar. Ekranda yalnızca aç/kapat düğmesi görünür.
-export default function Sesler({ tahminler }) {
-  const { tutan, cinko, tombala } = hesapla(tahminler)
+// Önceki ve yeni tahminlere bakıp çalınacak sesleri seçer: [efekt, gecikme]
+function sesleriSec(eski, yeni, kullaniciId) {
+  const benimMi = (t) => t.sahibi === kullaniciId
+  // Biri gruba yeni katıldıysa eski hâli yoktur, onun kutuları ses çıkarmaz
+  const degisen = (kosul) =>
+    yeni.some((t) => {
+      const once = eski.find((e) => e.id === t.id)
+      return once && kosul(t, once)
+    })
+  const oldu = (durum) => (t, once) => t.durum === durum && once.durum !== durum
+
+  if (degisen((t, once) => benimMi(t) && oldu('tuttu')(t, once))) {
+    const a = hesapla(eski.filter(benimMi))
+    const b = hesapla(yeni.filter(benimMi))
+    const sesler = [['sus', 0.75]] // Noel Baba süsü asarken
+    if (b.tombala && !a.tombala) sesler.push(['tombala', 2]) // kutlama ekranı açılırken
+    else if (b.cinko > a.cinko) sesler.push(['cinko', 1.2])
+    return sesler
+  }
+  if (degisen((t, once) => benimMi(t) && oldu('bekliyor')(t, once))) return [['gonder', 0]]
+  if (degisen((t, once) => !benimMi(t) && oldu('bekliyor')(t, once))) return [['cagri', 0]]
+  if (degisen((t, once) => !benimMi(t) && oldu('tuttu')(t, once))) return [['sus', 0]]
+  if (degisen((t, once) => t.durum === 'bos' && once.durum === 'bekliyor')) return [['geri', 0]]
+  if (degisen((t, once) => benimMi(t) && t.metin && t.metin !== once.metin)) return [['yaz', 0]]
+  return []
+}
+
+// Oyundaki değişikliklerde ses çalar. Ekranda yalnızca aç/kapat düğmesi görünür.
+// tahminler: gruptaki herkesin tahminleri
+export default function Sesler({ tahminler, kullaniciId }) {
   const [kapali, setKapali] = useState(sesKapaliMi)
-  const onceki = useRef({ adet: tutan.size, cinko, tombala })
+  const onceki = useRef(tahminler)
 
   useEffect(() => {
     window.addEventListener('pointerup', sesiHazirla)
@@ -17,15 +44,11 @@ export default function Sesler({ tahminler }) {
     }
   }, [])
 
-  const adet = tutan.size
   useEffect(() => {
     const eski = onceki.current
-    onceki.current = { adet, cinko, tombala }
-    if (adet <= eski.adet) return
-    cal('sus', 0.75) // Noel Baba süsü asarken
-    if (tombala && !eski.tombala) cal('tombala', 2) // kutlama ekranı açılırken
-    else if (cinko > eski.cinko) cal('cinko', 1.2)
-  }, [adet, cinko, tombala])
+    onceki.current = tahminler
+    for (const [efekt, gecikme] of sesleriSec(eski, tahminler, kullaniciId)) cal(efekt, gecikme)
+  }, [tahminler, kullaniciId])
 
   function degistir() {
     sesiAyarla(!kapali)
