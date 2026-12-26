@@ -14,7 +14,7 @@ export default function Oyun({ kullaniciId }) {
 }
 
 function Grup({ kod, kullaniciId }) {
-  const { durum, grupAdi, uyeler, tahminler, yenile } = useGrup(kod)
+  const { durum, grup, grupAdi, uyeler, tahminler, yenile } = useGrup(kod)
   const [seciliTahminId, setSeciliTahminId] = useState(null)
 
   if (durum === 'yukleniyor') return <p>Yükleniyor…</p>
@@ -37,7 +37,14 @@ function Grup({ kod, kullaniciId }) {
       <LinkKopyala />
       <div className="grid gap-4 md:grid-cols-2">
         <Agac tahminler={benim} />
-        <Kart tahminler={benim} onSec={(t) => setSeciliTahminId(t.id)} />
+        <Kart
+          tahminler={tahminler}
+          uyeler={uyeler}
+          kullaniciId={kullaniciId}
+          kilitZamani={grup.kilit_zamani}
+          yenile={yenile}
+          onSec={(t) => setSeciliTahminId(t.id)}
+        />
       </div>
       <OnayAlani
         tahminler={tahminler}
