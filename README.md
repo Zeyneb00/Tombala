@@ -6,8 +6,16 @@
     npm run dev
 
 ## Database (once)
-Supabase > SQL Editor: run `supabase/kurulum.sql`.
+Supabase > SQL Editor, in this order: `supabase/kurulum.sql`, `supabase/guncelleme.sql`,
+`supabase/saat.sql`, `src/onay/onay.sql`, `supabase/kart.sql`.
 Authentication > Sign In / Providers: allow anonymous sign-ins.
+
+## Demo group
+1. Create a group on the site. The presenter creates it, three more people join by link.
+2. Put the group code in `supabase/demo.sql` and run it in the SQL Editor.
+
+The presenter's card gets 8 of 9 confirmed, so the last approval makes tombala live.
+Run it again to reset after a rehearsal. Do not run `saat.sql` afterwards: it unlocks every group.
 
 ## For the team
 - Each person works on a branch: gorev-2-kart, gorev-3-agac, gorev-4-onay.
