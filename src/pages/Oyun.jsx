@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import Agac from '../components/Agac'
 import { Alan, AnaDugme } from '../components/Form'
 import Kart from '../components/Kart'
+import OnayAlani from '../onay/OnayAlani'
 import { supabase } from '../lib/supabase'
 import { useGrup } from '../lib/useGrup'
 
@@ -14,6 +15,7 @@ export default function Oyun({ kullaniciId }) {
 
 function Grup({ kod, kullaniciId }) {
   const { durum, grupAdi, uyeler, tahminler, yenile } = useGrup(kod)
+  const [seciliTahminId, setSeciliTahminId] = useState(null)
 
   if (durum === 'yukleniyor') return <p>Yükleniyor…</p>
   if (durum === 'yok') return <p>Bu grubu bulamadık</p>
@@ -35,8 +37,16 @@ function Grup({ kod, kullaniciId }) {
       <LinkKopyala />
       <div className="grid gap-4 md:grid-cols-2">
         <Agac tahminler={benim} />
-        <Kart tahminler={benim} />
+        <Kart tahminler={benim} onSec={(t) => setSeciliTahminId(t.id)} />
       </div>
+      <OnayAlani
+        tahminler={tahminler}
+        uyeler={uyeler}
+        kullaniciId={kullaniciId}
+        seciliId={seciliTahminId}
+        onSec={setSeciliTahminId}
+        yenile={yenile}
+      />
     </div>
   )
 }
